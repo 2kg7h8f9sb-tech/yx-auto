@@ -575,7 +575,7 @@ async function handleSubscriptionRequest(request, user, customDomain, piu, ipv4E
                         const useVL = hasProtocol ? evEnabled : true;
                         
                         if (useVL) {
-                            finalLinks.push(...generateLinksFromNewIPs(IP列表, user, nodeDomain, wsPath, echConfig));
+                            finalLinks.push(...generateLinksFromNewIPs(IP列表, user, nodeDomain, wsPath, echConfig)); if (vmEnabled) finalLinks.push(...generateVMessLinksFromSource(IP列表, user, nodeDomain, disableNonTLS, wsPath, echConfig));
                         }
                     }
                 }
@@ -624,7 +624,7 @@ async function handleSubscriptionRequest(request, user, customDomain, piu, ipv4E
                         const useVL = hasProtocol ? evEnabled : true;
                         
                         if (useVL) {
-                            finalLinks.push(...generateLinksFromNewIPs(IP列表, user, nodeDomain, wsPath, echConfig));
+                            finalLinks.push(...generateLinksFromNewIPs(IP列表, user, nodeDomain, wsPath, echConfig)); if (vmEnabled) finalLinks.push(...generateVMessLinksFromSource(IP列表, user, nodeDomain, disableNonTLS, wsPath, echConfig));
                         }
                     }
                 }
@@ -636,7 +636,7 @@ async function handleSubscriptionRequest(request, user, customDomain, piu, ipv4E
                     const useVL = hasProtocol ? evEnabled : true;
                     
                     if (useVL) {
-                        finalLinks.push(...generateLinksFromNewIPs(newIPList, user, nodeDomain, wsPath, echConfig));
+                        finalLinks.push(...generateLinksFromNewIPs(newIPList, user, nodeDomain, wsPath, echConfig)); if (vmEnabled) finalLinks.push(...generateVMessLinksFromSource(newIPList, user, nodeDomain, disableNonTLS, wsPath, echConfig));
                     }
                 }
             }
