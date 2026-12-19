@@ -35,6 +35,7 @@ const directDomains = [
 // 默认优选IP来源URL
 const defaultIPURL = 'https://raw.githubusercontent.com/2kg7h8f9sb-tech/yx-auto/main/best_ips.txt';
 const grpcIPURL = 'https://raw.githubusercontent.com/2kg7h8f9sb-tech/yx-auto/main/grpc_ips.txt';
+const wsIPURL = 'https://raw.githubusercontent.com/2kg7h8f9sb-tech/yx-auto/main/ws_ips.txt';
 
 // UUID验证
 function isValidUUID(str) {
@@ -507,6 +508,7 @@ async function handleSubscriptionRequest(request, user, customDomain, piu, ipv4E
     const wsPath = customPath || '/';
 
     if (url.searchParams.get('grpc') === 'yes') { const serviceName = url.searchParams.get('service') || 'grpc-loon'; const listURL = url.searchParams.get('piu') || grpcIPURL; let ips = []; try { const resp = await fetch(listURL); const text = await resp.text(); ips = text.split('\n').map(l => l.trim()).filter(l => l).map(l => { const t = l.split('#')[0].trim(); return t.startsWith('[') ? t.slice(1, t.indexOf(']')) : t.split(':')[0]; }).filter(l => /^[\d.]+$/.test(l) || /^[0-9a-fA-F:]+$/.test(l)); } catch (e) { console.error(e); } const lines = ips.map((ip, i) => '小二哥优选gRPC' + (i + 1) + ' = VLESS,' + ip + ',443,"' + user + '",transport=grpc,grpc-service-name="' + serviceName + '",grpc-mode=multi,grpc-mux-max-streams=8,over-tls=true,sni=' + nodeDomain + ',host=' + nodeDomain + ',skip-cert-verify=true,udp=true'); return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); }
+            iif (url.searchParams.get('ws') === 'yes') { const listURL = url.searchParams.get('piu') || wsIPURL; let ips = []; try { const resp = await fetch(listURL); const text = await resp.text(); ips = text.split('\n').map(l => l.trim()).filter(l => l).map(l => l.split('#')[0].split(':')[0].trim()).filter(l => /^[\d.]+$/.test(l)); } catch (e) { console.error(e); } const lines = ips.map((ip, i) => 'cf' + (i + 1) + ' = Vmess,' + ip + ',443,chacha20-ietf-poly1305,"' + user + '",transport=ws,alterId=0,path=/shdsdjks,host=' + nodeDomain + ',sni=' + nodeDomain + ',udp=true,block-quic=true,over-tls=true,skip-cert-verify=true'); return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); }
     async function addNodesFromList(list) {
         // 确保至少有一个协议被启用
         const hasProtocol = evEnabled || etEnabled || vmEnabled;
